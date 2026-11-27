@@ -35,6 +35,9 @@
   7. 配色、间距、圆角都写在 <style> 开头的 :root 里，改一处全站生效。
   8. [待补充] 是私人信息的占位，填上真话之后，把外层的 <span class="ph">
      一起删掉，字就恢复成正常颜色了。
+  9. 兴趣卡片在 id="hobbies" 那段，三张都是整块可点的 <a class="hobby-card">。
+     三个页面已经建好，卡片分别指向：
+     hobbies/photography.html、hobbies/flight.html、hobbies/football.html。
 =============================================================================
 -->
 <html lang="zh-CN">
@@ -267,7 +270,43 @@ main{display:block}
 .project__state{font-family:var(--font-num);font-size:.76rem;color:var(--c-ink-faint)}
 .project__desc{font-size:.93rem;color:var(--c-ink-soft)}
 /* ==========================================================================
-   7. 侧栏：只当索引用，不抢戏
+   7. 兴趣：三张整块都能点的卡片
+   整张 <a class="hobby-card"> 都是链接，鼠标经过会轻轻抬起来；
+   窄屏（700px 以下）自动从三列堆成一列。
+   ========================================================================== */
+.hobby-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hobby-card{
+  display:grid;align-content:start;gap:7px;padding:20px;
+  background:var(--c-white);border:1px solid var(--c-line-soft);
+  border-radius:var(--radius-m);color:var(--c-ink);
+  box-shadow:0 1px 2px rgba(22,35,47,.04);
+  transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease);
+}
+.hobby-card:hover{
+  color:var(--c-ink);transform:translateY(-2px);
+  border-color:rgba(47,116,181,.35);
+  box-shadow:0 12px 26px -20px rgba(22,35,47,.55);
+}
+.hobby-card__badge{
+  display:grid;place-items:center;
+  width:40px;height:40px;margin-bottom:4px;border-radius:50%;
+  background:linear-gradient(140deg,var(--c-accent),var(--c-accent-deep));
+  color:#fff;font-size:.9rem;font-weight:600;
+  box-shadow:0 0 0 3px var(--c-white),0 0 0 4px var(--c-line-soft);
+}
+.hobby-card__name{font-size:1.02rem;font-weight:600;color:var(--c-ink-2)}
+.hobby-card__desc{font-size:.88rem;line-height:1.7;color:var(--c-ink-soft)}
+.hobby-card__more{
+  margin-top:6px;font-size:.82rem;color:var(--c-accent);
+  transition:color var(--dur) var(--ease);
+}
+.hobby-card:hover .hobby-card__more{color:var(--c-accent-deep)}
+@media (max-width:700px){
+  .hobby-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ==========================================================================
+   8. 侧栏：只当索引用，不抢戏
    ========================================================================== */
 .widget{
   background:var(--c-white);border:1px solid var(--c-line-soft);
@@ -293,7 +332,7 @@ main{display:block}
 .archive__count{font-family:var(--font-num);font-size:.8rem;color:var(--c-ink-faint)}
 
 /* ==========================================================================
-   8. 照片墙：故意没有标题，就拿来放图
+   9. 照片墙：故意没有标题，就拿来放图
    现在是空格子（浅底 + 很淡的斜纹），换成 <img> 之后图片会把底纹盖住，
    所以加图只用替换 <figure> 里的内容，样式一行都不用动。
    窄屏两列、700px 以上三列；图是 4:3，想改比例就改下面的 aspect-ratio。
@@ -310,7 +349,7 @@ main{display:block}
 .shot img{width:100%;height:100%;object-fit:cover}
 
 /* ==========================================================================
-   9. 页脚
+   10. 页脚
    ========================================================================== */
 .site-footer{margin-top:var(--sec);background:var(--c-ink-2);color:#c3d2df;padding-block:26px;font-size:.86rem}
 .site-footer__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 26px}
@@ -318,7 +357,7 @@ main{display:block}
 .site-footer a:hover{color:#fff}
 
 /* ==========================================================================
-   10. 窄屏适配与动效偏好
+   11. 窄屏适配与动效偏好
    ========================================================================== */
 @media (max-width:560px){
   :root{--sec:44px;--gutter:18px;--gap:18px}
@@ -333,7 +372,7 @@ main{display:block}
 }
 
 /* ==========================================================================
-   11. 打印：去掉导航和装饰，留资料栏和正文
+   12. 打印：去掉导航和装饰，留资料栏和正文
    ========================================================================== */
 @media print{
   .masthead{position:static;box-shadow:none}
@@ -472,6 +511,33 @@ main{display:block}
               <p class="project__desc"><span class="ph">[通过调用agent对sim situation进行极限气动包线计算，不过由于目前主流大模型在复杂场景以及多量复合数据输入的情况下，输出质量有限。所以咕咕咕]</span></p>
             </li>
           </ul>
+        </section>
+
+        <!-- ================== 兴趣：三张整块可点的卡片 ================== -->
+        <section class="block" id="hobbies">
+          <h2 class="block__title">兴趣</h2>
+          <!-- 三个兴趣页已经建在 hobbies/ 里，卡片分别指向它们；
+               以后改介绍文字，直接改下面每张卡的 name / desc 就行 -->
+          <div class="hobby-grid">
+            <a class="hobby-card" href="hobbies/photography.html">
+              <span class="hobby-card__badge" aria-hidden="true">影</span>
+              <span class="hobby-card__name">摄影</span>
+              <span class="hobby-card__desc">用相机记录看到的光影，照片墙里是最近拍下的一些。</span>
+              <span class="hobby-card__more">去看看 <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="hobby-card" href="hobbies/flight.html">
+              <span class="hobby-card__badge" aria-hidden="true">飞</span>
+              <span class="hobby-card__name">飞行</span>
+              <span class="hobby-card__desc">喜欢航空与飞行，也在做航空社的官网项目。</span>
+              <span class="hobby-card__more">去看看 <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="hobby-card" href="hobbies/football.html">
+              <span class="hobby-card__badge" aria-hidden="true">足</span>
+              <span class="hobby-card__name">足球</span>
+              <span class="hobby-card__desc">周末约一场球，跑起来，把一周的疲惫留在场上。</span>
+              <span class="hobby-card__more">去看看 <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
         </section>
 
         <!-- ================== 照片：故意没有标题，只拿来放图 ================== -->

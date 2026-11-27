@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+   兴趣文章页 · 足球
+   这个页面和首页共用一套视觉：颜色、字体、顶部资料栏、页脚都在 hobby.css。
+   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   以后更新看这里：
+    1. 荣誉：在 <ul class="honor-list"> 里复制一个 <li class="honor">，
+       改年份、赛事、名次和一句话；粉色的 <span class="ph">[待补充：…]</span>
+       填完后把外层 <span class="ph"> 一起删掉，字就恢复成正常颜色。
+    2. 照片：四个 <figure> 已经放好，换图时改 <img> 的 src 和 alt；
+       想多放一张就复制整个 <figure>，想少放就删掉整个 <figure>。
+    3. 颜色、间距、圆角在 hobby.css 开头的 :root 里，改一处三个页面一起生效。
+    4. 荣誉和照片想加多少就加多少，复制对应的 <li> 或 <figure> 即可。
+  =============================================================================
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>足球 · EasonZhan@Kezyoow</title>
+<meta name="description" content="EasonZhan 的足球页：比赛照片和荣誉记录。">
+<link rel="stylesheet" href="hobby.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="masthead">
+  <div class="container masthead__inner">
+    <span class="masthead__avatar" aria-hidden="true"><img src="../image/ff8dae3f986a1aedf76d4143a00a99dd.jpg" alt=""></span>
+    <div class="masthead__id">
+      <p class="masthead__name"><a href="../index.html">EasonZhan@Kezyoow</a></p>
+      <ul class="masthead__tags">
+        <li>编程</li>
+        <li>飞行</li>
+        <li>摄影</li>
+        <li>AI</li>
+      </ul>
+    </div>
+    <input class="nav__checkbox" type="checkbox" id="nav-toggle">
+    <label class="nav__toggle" for="nav-toggle">
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="nav__toggle-bar" aria-hidden="true"></span>
+      <span class="sr-only">展开或收起导航</span>
+    </label>
+    <nav class="masthead__nav" aria-label="主导航">
+      <a class="masthead__link" href="../index.html#posts">文章</a>
+      <a class="masthead__link" href="../index.html#projects">项目</a>
+      <a class="masthead__link" href="../index.html#hobbies">兴趣</a>
+      <a class="masthead__link" href="../index.html#photos">照片</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="section">
+    <div class="container page">
+      <a class="back-link" href="../index.html#hobbies">← 返回兴趣</a>
+
+      <header class="page-hero">
+        <span class="page-hero__badge" aria-hidden="true">足</span>
+        <div>
+          <p class="page-hero__eyebrow">兴趣 · 03 / FOOTBALL</p>
+          <h1 class="page-hero__title">足球</h1>
+          <p class="page-hero__lede">踢过的比赛、拿到的名次，和当时的照片，都放在这里。</p>
+        </div>
+      </header>
+
+      <article class="prose">
+
+        <h2>荣誉记录</h2>
+        <p>不按大小排，只按时间记。照片统一放在下面的相册里。</p>
+        <ul class="honor-list" aria-label="荣誉记录">
+          <li class="honor">
+            <span class="honor__year">2024年</span>
+            <div class="honor__body">
+              <h3 class="honor__title">武汉市高中足球联赛（男子）</h3>
+              <p class="honor__result">季军</p>
+            </div>
+          </li>
+          <li class="honor">
+            <span class="honor__year">2023年</span>
+            <div class="honor__body">
+              <h3 class="honor__title">武汉市晚报杯（初中组）</h3>
+              <p class="honor__result">冠军</p>
+              <p class="honor__desc">光谷实验中学</p>
+            </div>
+          </li>
+          <li class="honor">
+            <span class="honor__year">2023年</span>
+            <div class="honor__body">
+              <h3 class="honor__title">武汉市运动会男子足球单项</h3>
+              <p class="honor__result">男子甲组亚军</p>
+              <p class="honor__desc">东湖高新区队</p>
+            </div>
+          </li>
+        </ul>
+
+        <h2>比赛照片</h2>
+        <p>奖牌、奖杯、球队合影和比赛现场，都在这里。</p>
+        <div class="gallery gallery--two">
+          <figure>
+            <img src="../image/10c5eab0529a623e1796367fda1f28ef.jpg">
+            
+          </figure>
+          <figure>
+            <img src="../image/e4867666be13ef757b277a5414303b6b.jpg">
+        
+          </figure>
+          <figure>
+            <img src="../image/c38d74b60d1a33fab5cdd4a7b4cc6a44.jpg" >
+          
+          </figure>
+          <figure>
+            <img src="../image/f4ab4deccb9b7c56603b8463efa03c83.jpg">
+          </figure>
+        </div>
+      </article>
+
+      <nav class="hobby-next" aria-label="其他兴趣">
+        <h2 class="hobby-next__title">继续看看</h2>
+        <div class="hobby-next__grid">
+          <a class="hobby-card" href="photography.html">
+            <span class="hobby-card__badge" aria-hidden="true">影</span>
+            <span class="hobby-card__name">摄影</span>
+            <span class="hobby-card__desc">带着相机出门，记录看到的光、天色，还有一起出门的人。</span>
+            <span class="hobby-card__more">去看看 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="hobby-card" href="flight.html">
+            <span class="hobby-card__badge" aria-hidden="true">飞</span>
+            <span class="hobby-card__name">飞行</span>
+            <span class="hobby-card__desc">喜欢航空与飞行，也在做航空社的官网项目。</span>
+            <span class="hobby-card__more">去看看 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p>© <time datetime="2026">2026</time> 我的博客 · 内容原创，转载请先打个招呼</p>
+    <p>github直达！<a href="https://github.com/Kezyoow">Kezyoow</a></p>
+    <p>邮箱 <a href="mailto:easonzhan7742@gmail.com">easonzhan7742@gmail.com</a></p>
+    <p>最后更新 <time datetime="2026-11-11">2026.11.11</time> · <a href="../index.html">回到首页 ↑</a></p>
+  </div>
+</footer>
+</body>
+</html>
